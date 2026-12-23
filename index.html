@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PassMeter — проверка надёжности пароля</title>
+<meta name="description" content="Оценка энтропии пароля и проверка по базе утечек HIBP прямо в браузере. Пароль никуда не отправляется.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+  <h1>PassMeter</h1>
+  <p class="hint">Проверка надёжности пароля прямо в браузере. Пароль никуда не отправляется:
+  в базу утечек HIBP уходит только первые 5 символов SHA-1 (k-anonymity).</p>
+
+  <label class="pw-label" for="pw">Пароль</label>
+  <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+         placeholder="Введите пароль для проверки" autofocus>
+
+  <label class="toggle"><input id="toggle" type="checkbox"> Показать пароль</label>
+
+  <div class="meter" aria-hidden="true">
+    <span class="seg"></span><span class="seg"></span><span class="seg"></span>
+    <span class="seg"></span><span class="seg"></span>
+  </div>
+  <div class="row"><span id="scoreLabel">Введите пароль</span><span id="entropyVal">—</span></div>
+
+  <h2>Проверки</h2>
+  <ul class="checks">
+    <li id="c-lengthOk">Длина от 12 символов</li>
+    <li id="c-hasUpper">Есть заглавные буквы</li>
+    <li id="c-hasLower">Есть строчные буквы</li>
+    <li id="c-hasDigit">Есть цифры</li>
+    <li id="c-hasSymbol">Есть спецсимволы</li>
+    <li id="c-notCommon">Не в списке частых паролей</li>
+    <li id="c-noSequence">Без последовательностей (abcd, 1234)</li>
+    <li>В базе утечек HIBP: <span id="breached">—</span></li>
+  </ul>
+
+  <h2>Подсказки</h2>
+  <ul id="tips" class="tips"></ul>
+
+  <p class="note">Оценка энтропии — учебная эвристика (~zxcvbn), а не гарантия стойкости.
+  Для настоящих паролей используйте менеджер паролей и уникальные пароли на каждый сервис.</p>
+</main>
+<script type="module" src="dist/main.js"></script>
+</body>
+</html>

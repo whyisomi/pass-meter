@@ -1,0 +1,15 @@
+{
+  "name": "pass-meter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PassMeter — проверка надёжности пароля в браузере (TypeScript) + сверка с HIBP по k-anonymity",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/entropy.test.mjs",
+    "serve": "npm run build && python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
